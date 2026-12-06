@@ -1,0 +1,49 @@
+{
+  "/login": {
+    "post": {
+      "status": "ok",
+      "message": "Авторизация прошла успешно!"
+    }
+  },
+  "/recipes": {
+    "get": {
+      "recipes": [
+        {
+          "name": "Паста карбонара",
+          "link": "recipe.html",
+          "category": "Основное",
+          "time": "25 мин",
+          "difficulty": "Средняя"
+        },
+        {
+          "name": "Греческий салат",
+          "link": null,
+          "category": "Салат",
+          "time": "15 мин",
+          "difficulty": "Легко"
+        },
+        {
+          "name": "Шоколадный брауни",
+          "link": null,
+          "category": "Десерт",
+          "time": "40 мин",
+          "difficulty": "Средняя"
+        },
+        {
+          "name": "Тыквенный суп",
+          "link": null,
+          "category": "Суп",
+          "time": "35 мин",
+          "difficulty": "Легко"
+        },
+        {
+          "name": "Курица терияки",
+          "link": null,
+          "category": "Основное",
+          "time": "30 мин",
+          "difficulty": "Средняя"
+        }
+      ]
+    }
+  }
+}
