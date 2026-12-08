@@ -17,71 +17,39 @@ class UserCredentials {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  const form = document.getElementById('login-form');
-  const message = document.getElementById('form-message');
-  const modal = document.getElementById('login-modal');
-  
-  // Кнопки управления модальным окном
-  const btnOpen = document.getElementById('open-login');
-  const btnClose = document.getElementById('close-modal-btn');
-  const overlay = document.getElementById('close-modal-overlay');
+  const form = document.getElementById('login-form'); /*ищет элемент с id="login-form"*/
+  const message = document.getElementById('form-message'); /*ищет блок для вывода сообщений */
 
-  // Функции открытия/закрытия
-  const openModal = () => modal.classList.add('modal--open');
-  const closeModal = () => {
-    modal.classList.remove('modal--open');
-    form.reset();
+  
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    
+    const login = document.getElementById('login').value.trim(); /* удаляет лишние пробелы в начале и конце */
+    const password = document.getElementById('password').value;
+    const email = document.getElementById('email').value.trim();
+    const agreement = document.getElementById('agreement').checked;
+
+    message.className = 'form__message'; /* сбрасываем все классы сообщения*/
     message.textContent = '';
-  };
 
-  // Обработчики событий для модалки
-  if (btnOpen) btnOpen.addEventListener('click', openModal);
-  if (btnClose) btnClose.addEventListener('click', closeModal);
-  if (overlay) overlay.addEventListener('click', closeModal);
-  
-  // Закрытие по нажатию на клавишу Esc
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal.classList.contains('modal--open')) {
-      closeModal();
+    if (!login) {
+      
+      message.textContent = 'Введите логин.';
+      return;
     }
+    if (!password) {
+      
+      message.textContent = 'Введите пароль.';
+      return;
+    }
+    
+
+    const credentials = new UserCredentials(login, password, email, agreement);
+    credentials.print();
+
+    
+    message.textContent = `Добро пожаловать, ${login}!`;
+    
+    form.reset(); /**очищает все поля формы */
   });
-
-  // Обработка отправки формы (ваш код из пункта 6)
-  if (form) {
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      
-      const login = document.getElementById('login').value.trim();
-      const password = document.getElementById('password').value;
-      const email = document.getElementById('email').value.trim();
-      const agreement = document.getElementById('agreement').checked;
-
-      message.className = 'form__message';
-      message.textContent = '';
-
-      if (!login) {
-        message.classList.add('form__message--error');
-        message.textContent = 'Введите логин.';
-        return;
-      }
-      if (!password) {
-        message.classList.add('form__message--error');
-        message.textContent = 'Введите пароль.';
-        return;
-      }
-      if (!agreement) {
-        message.classList.add('form__message--error');
-        message.textContent = 'Необходимо согласие на обработку данных.';
-        return;
-      }
-
-      const credentials = new UserCredentials(login, password, email, agreement);
-      credentials.print();
-
-      message.classList.add('form__message--success');
-      
-      closeModal(); 
-      
-    });
-  }
 });

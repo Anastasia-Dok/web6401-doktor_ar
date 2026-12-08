@@ -3,19 +3,19 @@
 /* Ряд карточек на Flexbox */
 .cards {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-md);
+  flex-wrap: wrap;   /* Позволяет карточкам переноситься на новую строку */
+  gap: var(--space-md); /* Отступы между карточками */
   margin-bottom: var(--space-md);
 }
 
 .cards > .card {
-  flex: 1 1 280px;
+  flex: 1 1 280px;  /* Карточка может расти (1) и сжиматься (1), базовая ширина 280px */
   display: flex;
   flex-direction: column;
   margin-bottom: 0;
 }
 
 .cards > .card .button {
-  margin-top: auto;
-  align-self: flex-start;
+  margin-top: auto;     /* Кнопка прижимается к самому низу карточки */
+  align-self: flex-start;   /* Кнопка не растягивается на всю ширину, а занимает по контенту */
 }
