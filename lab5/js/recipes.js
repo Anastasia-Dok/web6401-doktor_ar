@@ -1,4 +1,4 @@
-const RECIPES_ENDPOINT = 'http://localhost:3000/recipes';
+const RECIPES_ENDPOINT = 'http://localhost:8000/recipes';
 const UPDATE_INTERVAL_MS = 10000; // Раз в 5 минут (300 000 мс)
 
 function renderRecipesTable(recipes, tbody) {
@@ -33,6 +33,7 @@ function renderRecipesTable(recipes, tbody) {
 async function fetchRecipes() {
   const tbody = document.getElementById('recipes-tbody');
   const statusEl = document.getElementById('recipes-status');
+  const tableEl = tbody ? tbody.closest('table') : null;
 
   if (!tbody) return;
 
@@ -44,25 +45,30 @@ async function fetchRecipes() {
     }
 
     const data = await response.json();
+
+    // Если сервер ответил успешно — показываем таблицу и заполняем её
+    if (tableEl) {
+      tableEl.style.display = 'table';
+    }
     renderRecipesTable(data.recipes, tbody);
 
     if (statusEl) {
       const now = new Date().toLocaleTimeString('ru-RU');
       statusEl.style.color = 'var(--color-primary)';
-      statusEl.textContent = `Данные актуальны на ${now}`;
+      statusEl.textContent = `Данные актуальны на ${now} `;
     }
   } catch (error) {
     console.error('Ошибка при получении списка рецептов:', error);
-    tbody.innerHTML = `
-      <tr>
-        <td colspan="4" class="table__cell--center" style="color: #c0392b;">
-          Ошибка загрузки данных с сервера. Убедитесь, что mock-json-server запущен.
-        </td>
-      </tr>
-    `;
+
+    // Скрываем таблицу, если сервер не отвечает
+    if (tableEl) {
+      tableEl.style.display = 'none';
+    }
+
     if (statusEl) {
-      statusEl.style.color = '#c0392b';
-      statusEl.textContent = `Ошибка синхронизации: ${error.message}`;
+      statusEl.style.color = 'var(--color-error, #c0392b)';
+      statusEl.textContent =
+        'Ошибка загрузки данных: сервер недоступен.';
     }
   }
 }
