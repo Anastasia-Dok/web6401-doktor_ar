@@ -19,6 +19,7 @@
   font-weight: bold;
   cursor: pointer;
   transition: all var(--transition-fast);
+  text-decoration: none;
 }
 
 .nav__login-btn:hover {

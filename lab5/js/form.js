@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:3000';
+const API_URL = 'http://localhost:8000';
 
 class UserCredentials {
   constructor(login, password, email, agreement) {
@@ -21,12 +21,6 @@ class UserCredentials {
 document.addEventListener('DOMContentLoaded', () => {
   const form = document.getElementById('login-form');
   const message = document.getElementById('form-message');
-  const modal = document.getElementById('login-modal');
-
-  const btnOpen = document.getElementById('open-login');
-  const btnClose = document.getElementById('close-modal-btn');
-  const overlay = document.getElementById('close-modal-overlay');
-
   const loginInput = document.getElementById('login');
   const passwordInput = document.getElementById('password');
   const emailInput = document.getElementById('email');
@@ -108,11 +102,8 @@ document.addEventListener('DOMContentLoaded', () => {
   emailInput.addEventListener('input', validateEmail);
   agreementInput.addEventListener('change', validateAgreement);
 
-  const openModal = () => modal.classList.add('modal--open');
-  const closeModal = () => {
-    modal.classList.remove('modal--open');
+  const resetFormState = () => {
     form.reset();
-    message.textContent = '';
     [loginInput, passwordInput, emailInput].forEach((el) => {
       el.classList.remove('form__input--error', 'form__input--valid');
     });
@@ -121,65 +112,54 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   };
 
-  if (btnOpen) btnOpen.addEventListener('click', openModal);
-  if (btnClose) btnClose.addEventListener('click', closeModal);
-  if (overlay) overlay.addEventListener('click', closeModal);
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
 
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal.classList.contains('modal--open')) {
-      closeModal();
+    const isLoginValid = validateLogin();
+    const isPasswordValid = validatePassword();
+    const isEmailValid = validateEmail();
+    const isAgreementValid = validateAgreement();
+
+    if (!isLoginValid || !isPasswordValid || !isEmailValid || !isAgreementValid) {
+      message.className = 'form__message form__message--error';
+      message.textContent = 'Исправьте ошибки в форме перед отправкой.';
+      return;
+    }
+
+    const credentials = new UserCredentials(
+      loginInput.value.trim(),
+      passwordInput.value,
+      emailInput.value.trim(),
+      agreementInput.checked
+    );
+    credentials.print();
+
+    message.className = 'form__message';
+    message.textContent = 'Отправка данных на сервер...';
+
+    try {
+      const response = await fetch(`${API_URL}/login`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'text/plain;charset=UTF-8',
+        },
+        body: JSON.stringify(credentials),
+      });
+
+      if (!response.ok) {
+        throw new Error(`Ошибка сервера: ${response.status}`);
+      }
+
+      const result = await response.json();
+      message.className = 'form__message form__message--success';
+      message.textContent = result.message || 'Данные успешно отправлены!';
+
+      resetFormState();
+      
+    } catch (error) {
+      console.error('Ошибка при отправке формы:', error);
+      message.className = 'form__message form__message--error';
+      message.textContent = 'Не удалось подключиться к серверу. Проверьте, запущен ли mock-json-server.';
     }
   });
-
-  if (form) {
-    form.addEventListener('submit', async (event) => {
-      event.preventDefault();
-
-      const isLoginValid = validateLogin();
-      const isPasswordValid = validatePassword();
-      const isEmailValid = validateEmail();
-      const isAgreementValid = validateAgreement();
-
-      if (!isLoginValid || !isPasswordValid || !isEmailValid || !isAgreementValid) {
-        message.className = 'form__message form__message--error';
-        message.textContent = 'Исправьте ошибки в форме перед отправкой.';
-        return;
-      }
-
-      const credentials = new UserCredentials(
-        loginInput.value.trim(),
-        passwordInput.value,
-        emailInput.value.trim(),
-        agreementInput.checked
-      );
-      credentials.print();
-
-      message.className = 'form__message';
-      message.textContent = 'Отправка данных на сервер...';
-
-      try {
-        const response = await fetch(`${API_URL}/login`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'text/plain;charset=UTF-8',
-          },
-          body: JSON.stringify(credentials),
-        });
-
-        if (!response.ok) {
-          throw new Error(`Ошибка сервера: ${response.status}`);
-        }
-
-        const result = await response.json();
-        message.className = 'form__message form__message--success';
-        message.textContent = result.message || 'Данные успешно отправлены!';
-
-        setTimeout(closeModal, 1200);
-      } catch (error) {
-        console.error('Ошибка при отправке формы:', error);
-        message.className = 'form__message form__message--error';
-        message.textContent = 'Не удалось подключиться к серверу. Проверьте, запущен ли mock-json-server.';
-      }
-    });
-  }
 });
