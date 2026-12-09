@@ -1,7 +1,7 @@
 :root {
   /* Основные цвета */
   --color-bg:           #fdf6ec;
-  --color-surface:      #ffffff;
+  --color-surface:      #ffffff; /* Цвет карточек и таблиц (белый) */
   --color-text:         #333333;
   --color-text-inverse: #ffffff;
 

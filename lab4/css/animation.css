@@ -6,32 +6,33 @@
 }
 
 .card:hover {
-  transform: translateY(-6px);
+  transform: translateY(-6px); /* сдвигаем карточку вверх по оси Y на 6 пикселей*/
   box-shadow: var(--shadow-card-hover);
 }
 
 /* 2. Анимированное подчёркивание заголовка */
 .page-title {
-  position: relative;
+  position: relative; /*линия позиционировалась относительно заголовка, а не всей страницы*/
   display: inline-block;
-  left: 50%;
+  left: 50%; /*центрируем блок по гориз-и*/
   transform: translateX(-50%);
 }
 
-.page-title::after {
+.page-title::after { /* создаем невидимый псевдоэлемент (линию) после текста заголовка*/
   content: "";
-  position: absolute;
-  left: 50%;
-  bottom: -8px;
+  position: absolute; /*позиционируется относительно родителя*/
+  left: 50%; /*центрируем линию относительно заголовка.*/
+  bottom: -8px; /*опускаем линию на 8 пикселей ниже текста*/
   width: 0;
-  height: 3px;
+  height: 3px; /*толщина линии*/
   background-color: var(--color-accent);
   transform: translateX(-50%);
+  /*при изменении ширины (width) должен произойти плавный переход за 0.4 секунды*/
   transition: width 0.4s ease;
 }
-
+/*когда мы наводим мышку на заголовок*/
 .page-title:hover::after {
-  width: 100%;
+  width: 100%; /* линия растягивается на всю ширину заголовка*/
 }
 
 
@@ -46,16 +47,18 @@
   font-size: 14px;
 }
 
-/* 4. Плавное появление карточек при загрузке */
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(20px); }
+/* 4. Плавное появление карточек при загрузке 
+создаем покадровую анимацию */
+@keyframes fadeUp { /*начальное состояние: opacity: 0*/
+  from { opacity: 0; transform: translateY(20px); }/*сдвинута вниз на 20 пикселей*/
   to   { opacity: 1; transform: translateY(0);    }
 }
 
 .card {
-  animation: fadeUp 0.5s ease both;
+  animation: fadeUp 0.5s ease both; 
+  /*карточка сохранит конечное состояние (будет видимой), даже когда анимация закончится*/
 }
-
+/*задерживаем старт анимации*/
 .cards > .card:nth-child(1) { animation-delay: 0.05s; }
 .cards > .card:nth-child(2) { animation-delay: 0.15s; }
 .cards > .card:nth-child(3) { animation-delay: 0.25s; }

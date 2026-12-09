@@ -9,9 +9,9 @@
 /* ===== Nav ===== */
 .nav {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-lg);
+  flex-wrap: wrap;  /* Разрешает перенос на новую строку, если экран узкий */
+  align-items: center; /* Выравнивает элементы по вертикали по центру */
+  gap: var(--space-lg); /* Задает одинаковое расстояние между ссылками */
   background-color: var(--color-primary-dark);
   padding: var(--space-sm) var(--space-lg);
 }
@@ -262,7 +262,7 @@ img {
 /* ===== Recipe meta ===== */
 .recipe-meta {
   display: flex;
-  justify-content: space-around;
+  justify-content: space-around;     /* Равномерно распределяет элементы по ширине */
   flex-wrap: wrap;
   gap: var(--space-sm);
   background-color: var(--color-highlight-bg);
