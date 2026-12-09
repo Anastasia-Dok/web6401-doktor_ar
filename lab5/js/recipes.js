@@ -33,6 +33,8 @@ function renderRecipesTable(recipes, tbody) {
 async function fetchRecipes() {
   const tbody = document.getElementById('recipes-tbody');
   const statusEl = document.getElementById('recipes-status');
+  /**ищет вверх по DOM-дереву ближайший родительский тег <table> 
+   * (чтобы управлять видимостью всей таблицы) */
   const tableEl = tbody ? tbody.closest('table') : null;
 
   if (!tbody) return;
